@@ -3,218 +3,521 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alfred Plumbing</title>
+  <title>Alfred Plumbing Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #0a66c2;
+      --blue-dark: #064a8c;
+      --blue-light: #e8f1fb;
+      --accent: #f5a623;
+      --text: #1a1a2e;
+      --muted: #5a6478;
+      --bg: #f0f4f9;
+      --white: #ffffff;
+      --card-shadow: 0 4px 20px rgba(10,102,194,0.10);
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f4f4f4;
-      color: #333;
+      font-family: 'Barlow', sans-serif;
+      background: var(--bg);
+      color: var(--text);
     }
-    header {
-      background: #0a66c2;
-      color: white;
-      padding: 40px 20px;
-      text-align: center;
-    }
-    .profile-img {
-      width: 720px;
-      height: 720px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid white;
-      margin-bottom: 15px;
-    }
-    section {
-      padding: 40px 20px;
-      max-width: 900px;
-      margin: auto;
-      background: white;
-      margin-bottom: 20px;
-      border-radius: 8px;
-    }
-    h2 {
-      color: #0a66c2;
-      margin-bottom: 15px;
-    }
-    /* Section */
-.services {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
-}
 
-/* Image container */
-.service-card {
-  position: relative;
-  height: 300px;
-  overflow: hidden;
-  border-radius: 8px;
-}
-
-/* Image */
-.service-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;   /* preserves full image view */
-}
-
-/* Permanent title overlay */
-.image-title {
-  position: center;
-  top: 0;
-  left: 0;
-  width: 100%;
-  padding: 12px;
-  text-align: center;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.5); /* stays visible */
-}
-
-    .social {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 15px;
-    }
-    .social div {
-      background: #f0f0f0;
-      padding: 15px;
-      border-radius: 6px;
-    }
-    footer {
-      text-align: center;
-      padding: 20px;
-      background: #222;
-      color: #fff;
-    }
-      .social {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 15px;
-    }
-    .social div {
-      background: #f0f0f0;
-      padding: 15px;
-      border-radius: 6px;
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      border-bottom: 2px solid var(--blue-light);
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 60px;
+      box-shadow: 0 2px 12px rgba(10,102,194,0.08);
+    }
+
+    .nav-brand {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .nav-brand i { color: var(--accent); font-size: 1.2rem; }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: var(--blue-light);
+      color: var(--blue);
+    }
+
+    .nav-cta {
+      background: var(--blue) !important;
+      color: var(--white) !important;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover { background: var(--blue-dark) !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--blue);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 60%, #1a88e8 100%);
+      color: white;
+      padding: 70px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .hero-avatar {
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.4);
+      margin-bottom: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    #hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    #hero p {
+      font-size: 1rem;
+      opacity: 0.85;
+      max-width: 480px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+
+    .hero-badges {
+      display: flex;
+      justify-content: center;
       gap: 12px;
-      font-size: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
     }
-    .social i {
-      font-size: 26px;
-      color: #0a66c2;
+
+    .badge {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-	
+
+    .badge i { color: var(--accent); }
+
+    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #1a1a00;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(245,166,35,0.35);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,166,35,0.45); }
+
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.6);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    /* ── SECTIONS ── */
+    .section { padding: 60px 24px; max-width: 1100px; margin: 0 auto; }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title i { color: var(--accent); font-size: 1.4rem; }
+    .section-sub { color: var(--muted); margin-bottom: 32px; font-size: 0.95rem; }
+
+    /* ── ABOUT ── */
+    #about-wrap { background: var(--white); }
+    #about {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .about-text { flex: 1; min-width: 240px; }
+    .about-text p { line-height: 1.8; color: var(--muted); font-size: 1rem; }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .stat-card {
+      background: var(--blue-light);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      border-top: 3px solid var(--blue);
+    }
+
+    .stat-card .num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1;
+    }
+
+    .stat-card .label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    /* ── SERVICES ── */
+    #services-wrap { background: var(--bg); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: default;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 36px rgba(10,102,194,0.16);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      background: #e8f1fb;
+    }
+
+    .service-label {
+      padding: 14px 16px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-label i { color: var(--blue); font-size: 1rem; }
+
+    /* ── CONTACT ── */
+    #contact-wrap { background: var(--white); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .contact-card {
+      background: var(--blue-light);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: box-shadow 0.2s;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .contact-card:hover { box-shadow: 0 6px 20px rgba(10,102,194,0.15); }
+
+    .contact-icon {
+      width: 48px; height: 48px;
+      background: var(--blue);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon i { color: white; font-size: 1.3rem; }
+
+    .contact-info strong { display: block; font-size: 0.95rem; margin-bottom: 2px; }
+    .contact-info span { font-size: 0.85rem; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.85rem;
+    }
+
+    footer strong { color: white; }
+
+    /* ── MOBILE NAV ── */
+    @media (max-width: 700px) {
+      nav { padding: 0 18px; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: white; padding: 12px 18px 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); border-bottom: 2px solid var(--blue-light); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 10px 14px; border-radius: 8px; }
+      .hamburger { display: flex; }
+      .about-stats { grid-template-columns: repeat(3, 1fr); }
+      #hero { padding: 50px 18px 40px; }
+    }
   </style>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
 
-  <header>
-    <img src="profile.jpg" alt="Business Profile" class="profile-img">
-    <h1>Alfred Plumbing Services</h1>
-    <p>A professional skilled and equiped plumbers
-	<br>Highly trusted plumbers for delivering smart and quality good work
-	</p>
-  </header>
-
-  <section>
-    <h2>About the Business</h2>
-    <p>
-      Our team is ready to solve domestic and commercial plumbing solutions
-    </p>
-  </section>
-
-  <section>
-    <h2>Services I Offer</h2>
-    <div class="services">
-      <div class="service-card">
-	  <h3>Pump installations and repairs</h3>
-        <img src="service1.jpg" alt="Service 1">
-      </div>
-	  
-      <div class="service-card">
-	  <h3>Bathroom/toilet fittings and installations</h3>
-        <img src="service2.jpg" alt="Service 2">
-      </div>
-	  
-      <div class="service-card">
-	  <h3>Drainage solutions</h3>
-        <img src="service3.jpg" alt="Service 3">
-      </div>
-	  
-	  <div class="service-card">
-	  <h3>Bio digester installations</h3>
-        <img src="service4.jpg" alt="Service 4">
-      </div>
-	  
-	  <div class="service-card">
-	  <h3>Borehole maintenance and repair</h3>
-        <img src="service5.jpg" alt="Service 5">
-      </div>
-	  
-	  <div class="service-card">
-	  <h3>piping</h3>
-        <img src="service6.jpg" alt="Service 6">
-      </div>
-	  
-	  <div class="service-card">
-	  <h3>Gutter installation</h3>
-        <img src="service7.jpg" alt="Service 7">
-      </div>
-	  
-	  <div class="service-card">
-	   <h3>Drip installation</h3>
-        <img src="service8.jpg" alt="Service 8">   
-      </div>
-	  
-	  <div class="service-card">
-	  <h3>Installation of washing machines</h3>
-        <img src="service9.jpg" alt="Service 9">
-      </div>
-	  
-	  <div class="service-card">
-	  <h3>Kitchen sinks and sanitary installations</h3>
-        <img src="service10.jpg" alt="Service 10">
-      </div>
-	  
-	  <div class="service-card">
-	  <h3>Blockage  solutions</h3>
-        <img src="service11.jpg" alt="Service 11">
-      </div>
-	  
-	  <div class="service-card">
-	  <h3>All other plumbing issues</h3>
-        <img src="service12.jpg" alt="Service 12">
-      </div>
-	  
+  <!-- STICKY NAV -->
+  <nav id="topnav">
+    <a class="nav-brand" href="#hero"><i class="fas fa-wrench"></i> Alfred Plumbing</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about-wrap">About</a></li>
+      <li><a href="#services-wrap">Services</a></li>
+      <li><a href="#contact-wrap" class="nav-cta"><i class="fas fa-phone-alt"></i> Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
     </div>
-  </section>
+  </nav>
 
-  <section>
-    <h2>Social Media & Contact</h2>
-    <div class="social">
-      <div>
-        <i class="fab fa-facebook"></i>
-        <span><strong>Facebook</strong><br>@Alfred plumbing</span>
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <img src="profile.jpg" alt="Alfred Plumbing" class="hero-avatar">
+      <h1>Alfred Plumbing<br>Services</h1>
+      <p>Professional, skilled & fully equipped plumbers for domestic and commercial projects. Trusted quality work, every time.</p>
+      <div class="hero-badges">
+        <span class="badge"><i class="fas fa-star"></i> Trusted Professionals</span>
+        <span class="badge"><i class="fas fa-clock"></i> Fast Response</span>
+        <span class="badge"><i class="fas fa-shield-alt"></i> Quality Guaranteed</span>
       </div>
-      <div>
-        <i class="fab fa-youtube"></i>
-        <span><strong>YouTube</strong><br>@Kisalukya Alfred</span>
-      </div>
-      <div>
-        <i class="fas fa-envelope"></i>
-        <span><strong>Email</strong><br>Alfredkisalukya@gmail.com</span>
+      <div class="hero-btns">
+        <a href="#services-wrap" class="btn-primary"><i class="fas fa-tools"></i> Our Services</a>
+        <a href="#contact-wrap" class="btn-outline"><i class="fas fa-envelope"></i> Get in Touch</a>
       </div>
     </div>
   </section>
 
+  <!-- ABOUT -->
+  <div id="about-wrap">
+    <div class="section">
+      <h2 class="section-title"><i class="fas fa-info-circle"></i> About the Business</h2>
+      <p class="section-sub">Who we are and what we stand for</p>
+      <div id="about">
+        <div class="about-text">
+          <p>Our team is ready to solve domestic and commercial plumbing needs with precision and care. Whether it's a quick repair or a full installation, we bring the right tools and expertise to every job.</p>
+          <br>
+          <p>We serve residential homes, commercial buildings, and agricultural setups — delivering smart, long-lasting plumbing solutions across the region.</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card"><div class="num">12+</div><div class="label">Services Offered</div></div>
+          <div class="stat-card"><div class="num">100%</div><div class="label">Satisfaction</div></div>
+          <div class="stat-card"><div class="num">24/7</div><div class="label">Available</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div id="services-wrap">
+    <div class="section">
+      <h2 class="section-title"><i class="fas fa-tools"></i> Services We Offer</h2>
+      <p class="section-sub">Click any service to learn more or get a quote</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <img src="service1.jpg" alt="Pump installations">
+          <div class="service-label"><i class="fas fa-pump-soap"></i> Pump Installations & Repairs</div>
+        </div>
+        <div class="service-card">
+          <img src="service2.jpg" alt="Bathroom fittings">
+          <div class="service-label"><i class="fas fa-bath"></i> Bathroom / Toilet Fittings</div>
+        </div>
+        <div class="service-card">
+          <img src="service3.jpg" alt="Drainage">
+          <div class="service-label"><i class="fas fa-water"></i> Drainage Solutions</div>
+        </div>
+        <div class="service-card">
+          <img src="service4.jpg" alt="Bio digester">
+          <div class="service-label"><i class="fas fa-recycle"></i> Bio Digester Installations</div>
+        </div>
+        <div class="service-card">
+          <img src="service5.jpg" alt="Borehole">
+          <div class="service-label"><i class="fas fa-tint"></i> Borehole Maintenance & Repair</div>
+        </div>
+        <div class="service-card">
+          <img src="service6.jpg" alt="Piping">
+          <div class="service-label"><i class="fas fa-grip-lines"></i> Piping</div>
+        </div>
+        <div class="service-card">
+          <img src="service7.jpg" alt="Gutter installation">
+          <div class="service-label"><i class="fas fa-home"></i> Gutter Installation</div>
+        </div>
+        <div class="service-card">
+          <img src="service8.jpg" alt="Drip installation">
+          <div class="service-label"><i class="fas fa-seedling"></i> Drip Irrigation Installation</div>
+        </div>
+        <div class="service-card">
+          <img src="service9.jpg" alt="Washing machines">
+          <div class="service-label"><i class="fas fa-cog"></i> Washing Machine Installation</div>
+        </div>
+        <div class="service-card">
+          <img src="service10.jpg" alt="Kitchen sinks">
+          <div class="service-label"><i class="fas fa-sink"></i> Kitchen Sinks & Sanitary Fittings</div>
+        </div>
+        <div class="service-card">
+          <img src="service11.jpg" alt="Blockage">
+          <div class="service-label"><i class="fas fa-ban"></i> Blockage Solutions</div>
+        </div>
+        <div class="service-card">
+          <img src="service12.jpg" alt="Other plumbing">
+          <div class="service-label"><i class="fas fa-wrench"></i> All Other Plumbing Issues</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact-wrap">
+    <div class="section">
+      <h2 class="section-title"><i class="fas fa-address-book"></i> Get in Touch</h2>
+      <p class="section-sub">Reach us on any platform — we respond fast</p>
+      <div class="contact-grid">
+        <a class="contact-card" href="https://www.facebook.com" target="_blank">
+          <div class="contact-icon"><i class="fab fa-facebook-f"></i></div>
+          <div class="contact-info"><strong>Facebook</strong><span>@Alfred plumbing</span></div>
+        </a>
+        <a class="contact-card" href="https://www.youtube.com" target="_blank">
+          <div class="contact-icon" style="background:#c4302b;"><i class="fab fa-youtube"></i></div>
+          <div class="contact-info"><strong>YouTube</strong><span>@Kisalukya Alfred</span></div>
+        </a>
+        <a class="contact-card" href="mailto:Alfredkisalukya@gmail.com">
+          <div class="contact-icon" style="background:#ea4335;"><i class="fas fa-envelope"></i></div>
+          <div class="contact-info"><strong>Email</strong><span>Alfredkisalukya@gmail.com</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
   <footer>
-    <p>© 2026 Alfred Plumbing. All rights reserved.</p>
+    <p>© 2026 <strong>Alfred Plumbing Services</strong>. All rights reserved.</p>
   </footer>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+    // Close nav on link click (mobile)
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
+  </script>
 
 </body>
 </html>
